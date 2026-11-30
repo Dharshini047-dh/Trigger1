@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -12,18 +11,15 @@ pipeline {
 
         stage('Build & Execute Script') {
             steps {
-                echo 'Executing Python script...'
-                bat '''
-                    python --version
-                    python test.py
-                '''
+                echo 'Running test.py...'
+                bat 'python test.py'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo Python script executed successfully!'
+                bat 'echo "Python script executed successfully!"'
             }
         }
     }
